@@ -1,0 +1,375 @@
+/* Premium Loader Styles */
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--gradient-hero);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Animated Background */
+.loader-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+}
+
+.floating-shapes {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shape {
+  position: absolute;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-lg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 80px;
+  height: 80px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 60px;
+  height: 60px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+.shape-3 {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  left: 20%;
+  animation-delay: 4s;
+}
+
+.shape-4 {
+  width: 40px;
+  height: 40px;
+  top: 40%;
+  right: 30%;
+  animation-delay: 1s;
+}
+
+/* Main Content */
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  z-index: 2;
+  animation: fadeIn 1s ease-out;
+}
+
+/* Logo Section */
+.loader-logo {
+  text-align: center;
+  animation: scaleIn 1s ease-out 0.3s both;
+}
+
+.logo-icon {
+  margin-bottom: 1rem;
+}
+
+.building-icon {
+  width: 80px;
+  height: 80px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.building-base,
+.building-top {
+  fill: var(--glass-bg);
+  stroke: var(--royal-gold);
+  stroke-width: 1;
+}
+
+.window {
+  fill: var(--royal-gold);
+  animation: windowGlow 3s ease-in-out infinite;
+}
+
+.top-window {
+  animation-delay: 0.5s;
+}
+
+.window:nth-child(even) {
+  animation-delay: 1s;
+}
+
+.logo-text {
+  font-family: var(--font-accent);
+  font-size: 3rem;
+  font-weight: 700;
+  background: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 8px rgba(212, 175, 55, 0.3);
+  margin-bottom: 0.5rem;
+  animation: shimmerText 2s ease-in-out infinite;
+}
+
+.logo-subtitle {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  color: var(--soft-gray);
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Spinner */
+.loader-spinner {
+  position: relative;
+  animation: slideIn 1s ease-out 0.6s both;
+}
+
+.spinner-ring {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-segment {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+}
+
+.spinner-segment:nth-child(1) {
+  border-top-color: var(--royal-gold);
+  animation-duration: 1.5s;
+}
+
+.spinner-segment:nth-child(2) {
+  border-right-color: var(--royal-gold-light);
+  animation-duration: 2s;
+  animation-direction: reverse;
+}
+
+.spinner-segment:nth-child(3) {
+  border-bottom-color: var(--royal-gold-dark);
+  animation-duration: 2.5s;
+}
+
+/* Loading Text */
+.loader-text {
+  animation: fadeIn 1s ease-out 0.9s both;
+}
+
+.loading-message {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  color: var(--warm-white);
+  font-weight: 500;
+  letter-spacing: 1px;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* Progress Bar */
+.loader-progress {
+  width: 200px;
+  animation: slideIn 1s ease-out 1.2s both;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--glass-bg);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-sm);
+  animation: progressFill 3s ease-in-out infinite;
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--royal-gold);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: particleFloat 8s linear infinite;
+}
+
+.particle-1 { left: 10%; animation-delay: 0s; }
+.particle-2 { left: 25%; animation-delay: 2s; }
+.particle-3 { left: 40%; animation-delay: 4s; }
+.particle-4 { left: 55%; animation-delay: 6s; }
+
+.particle:nth-child(odd) {
+  animation-duration: 10s;
+}
+
+.particle:nth-child(even) {
+  animation-duration: 12s;
+}
+
+/* Animations */
+@keyframes windowGlow {
+  0%, 100% {
+    fill: var(--royal-gold);
+    filter: brightness(1);
+  }
+  50% {
+    fill: var(--royal-gold-light);
+    filter: brightness(1.5) drop-shadow(0 0 5px var(--royal-gold));
+  }
+}
+
+@keyframes shimmerText {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2) drop-shadow(0 0 10px var(--royal-gold));
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    width: 0%;
+    transform: translateX(-100%);
+  }
+  50% {
+    width: 100%;
+    transform: translateX(0%);
+  }
+  100% {
+    width: 100%;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+  66% {
+    transform: translateY(5px) rotate(-3deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo-text {
+    font-size: 2.5rem;
+  }
+  
+  .building-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .spinner-ring {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .spinner-segment {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .loading-message {
+    font-size: 1rem;
+  }
+  
+  .loader-progress {
+    width: 150px;
+  }
+  
+  .shape {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 2rem;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .loader-content {
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+}

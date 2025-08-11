@@ -1,0 +1,220 @@
+/* App Component Styles */
+.app-container {
+  min-height: 100vh;
+  background: var(--gradient-hero);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Global App Overrides */
+#root {
+  min-height: 100vh;
+  background: var(--gradient-hero);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading states */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--gradient-hero);
+}
+
+/* Error boundaries */
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+  background: var(--gradient-hero);
+}
+
+.error-boundary h1 {
+  color: var(--royal-gold);
+  margin-bottom: 1rem;
+}
+
+.error-boundary p {
+  color: var(--soft-gray);
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.error-boundary .btn {
+  background: var(--gradient-gold);
+  color: var(--primary-navy);
+  padding: 1rem 2rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.error-boundary .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-gold);
+}
+
+/* Route transitions */
+.route-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.route-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+
+.route-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.route-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}
+
+/* Dark/Light mode support */
+body.dark-mode {
+  background: var(--gradient-hero);
+  color: var(--warm-white);
+  --current-bg: var(--primary-navy);
+  --current-text: var(--warm-white);
+  --current-text-muted: var(--soft-gray);
+  --current-border: var(--glass-border);
+  --current-glass-bg: var(--glass-bg);
+}
+
+body.light-mode {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+  color: var(--charcoal);
+  --current-bg: var(--warm-white);
+  --current-text: var(--charcoal);
+  --current-text-muted: var(--medium-gray);
+  --current-border: rgba(45, 45, 45, 0.12);
+  --current-glass-bg: rgba(248, 246, 240, 0.8);
+
+  /* Light mode color overrides */
+  --glass-bg: rgba(248, 246, 240, 0.8);
+  --glass-border: rgba(45, 45, 45, 0.12);
+  --glass-shadow: 0 8px 32px rgba(45, 45, 45, 0.1);
+  --neumorphism-light: rgba(45, 45, 45, 0.05);
+  --neumorphism-dark: rgba(45, 45, 45, 0.1);
+  --shadow-sm: 0 2px 8px rgba(45, 45, 45, 0.08);
+  --shadow-md: 0 4px 16px rgba(45, 45, 45, 0.12);
+  --shadow-lg: 0 8px 32px rgba(45, 45, 45, 0.16);
+  --shadow-xl: 0 16px 64px rgba(45, 45, 45, 0.2);
+}
+
+body.light-mode .app-container {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode h5,
+body.light-mode h6 {
+  color: var(--charcoal);
+}
+
+body.light-mode p {
+  color: var(--medium-gray);
+}
+
+body.light-mode .hero-title .title-line:first-child {
+  color: var(--charcoal);
+}
+
+/* Ensure proper stacking context */
+.app-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile-first responsive container */
+.app-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-container {
+    width: 100%;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .route-enter-active,
+  .route-exit-active {
+    transition: none;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .error-boundary .btn {
+    border: 2px solid var(--primary-navy);
+  }
+}
+
+/* Focus management */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--royal-gold);
+  color: var(--primary-navy);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Print styles */
+@media print {
+  .app-container {
+    background: white;
+    color: black;
+  }
+  
+  .error-boundary {
+    background: white;
+  }
+}
