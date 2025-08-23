@@ -87,8 +87,8 @@ useEffect(() => {
             path="/signin"
             element={<Login setKirganuser={setKirganuser} setName={setName} />}
           />
-          <Route path="/login" element={<LoginAdmin />} />
-          <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/UmarovAdminPanelLogin" element={<LoginAdmin />} />
+          <Route path="/admin1818" element={<AdminPanel />} />
           <Route path="/property/:id" element={<Show />} />
         </Routes>
       </Router>
