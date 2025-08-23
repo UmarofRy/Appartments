@@ -1,5 +1,10 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* =========================================
+   SHOW COMPONENT STYLES
+   This component uses PropertyDetails.css
+   ========================================= */
+
+/* Import the PropertyDetails styles since that's what the component uses */
+@import './PropertyDetails.css';
+
+/* Additional overrides if needed for show component specifically */
+/* Currently all styles are handled by PropertyDetails.css */

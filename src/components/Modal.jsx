@@ -47,9 +47,9 @@ const Modal = ({ isOpen, onClose }) => {
             className="modal-input"
           />
           <input
-            type="email"
+            type="number"
             name="email"
-            placeholder="Email Address"
+            placeholder="Cvartira id"
             value={formData.email}
             onChange={handleChange}
             required

@@ -1,120 +1,528 @@
-/* Overlay background - premium dark glass effect */
+/* =========================================
+   PREMIUM MODAL COMPONENT
+   Real Estate Contact Form Modal
+   ========================================= */
+
+/* Modal Overlay */
 .modal-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(15, 15, 20, 0.75);
-  backdrop-filter: blur(12px) saturate(140%);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 14, 39, 0.8);
+  backdrop-filter: blur(20px);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: fadeIn 0.35s ease;
-  z-index: 999;
+  z-index: var(--z-modal-backdrop);
+  animation: modalFadeIn 0.3s ease-out;
+  padding: var(--space-lg);
 }
 
-/* Modal container - glassy + glow edges */
+/* Modal Container */
 .modal-container {
-  background: linear-gradient(
-    145deg,
-    rgba(28, 28, 35, 0.95),
-    rgba(18, 18, 25, 0.9)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 28px;
-  border-radius: 18px;
+  position: relative;
   width: 100%;
-  max-width: 420px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6),
-              0 0 12px rgba(108, 99, 255, 0.25);
-  animation: slideUp 0.4s ease;
+  max-width: 500px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+  padding: var(--space-3xl);
+  animation: modalSlideUp 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+/* Decorative Background Elements */
+.modal-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  animation: backgroundRotate 20s linear infinite;
+}
+
+/* Modal Header */
+.modal-container h2 {
+  font-family: var(--font-accent);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--warm-white);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
   position: relative;
 }
 
-/* Title - premium font + glow */
-.modal-container h2 {
-  margin-bottom: 20px;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #e0e0ff;
-  text-align: center;
-  text-shadow: 0 0 6px rgba(108, 99, 255, 0.5);
+.modal-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-gold);
+  border-radius: 2px;
 }
 
-/* Inputs - dark glass style */
+/* Form */
+.modal-container form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Input Fields */
 .modal-input {
   width: 100%;
-  padding: 12px 15px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-lg) var(--space-xl);
   background: rgba(255, 255, 255, 0.05);
-  color: #f0f0f0;
-  transition: all 0.25s ease;
-  font-size: 0.95rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--warm-white);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  transition: var(--transition-smooth);
+  position: relative;
 }
 
 .modal-input::placeholder {
-  color: rgba(200, 200, 200, 0.6);
+  color: var(--medium-gray);
+  font-weight: 400;
 }
 
 .modal-input:focus {
-  border-color: #6c63ff;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.35);
   outline: none;
+  border-color: var(--royal-gold);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  transform: translateY(-1px);
 }
 
-/* Buttons container */
+.modal-input:focus::placeholder {
+  color: var(--soft-gray);
+}
+
+/* Input Animation on Focus */
+.modal-input:focus {
+  box-shadow: 
+    0 0 0 3px rgba(212, 175, 55, 0.2),
+    var(--shadow-md);
+}
+
+/* Button Container */
 .modal-actions {
   display: flex;
-  gap: 12px;
-  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
 }
 
-/* Submit button - glowing gradient */
+/* Submit Button */
 .modal-submit {
-  background: linear-gradient(135deg, #6c63ff, #5a54e8);
-  color: white;
-  padding: 10px 20px;
+  flex: 1;
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--gradient-gold);
+  color: var(--primary-navy);
   border: none;
-  border-radius: 10px;
-  font-weight: 500;
+  border-radius: var(--radius-md);
+  font-family: var(--font-accent);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 0 10px rgba(108, 99, 255, 0.4);
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-submit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: var(--transition-slow);
+}
+
+.modal-submit:hover::before {
+  left: 100%;
 }
 
 .modal-submit:hover {
-  background: linear-gradient(135deg, #7a72ff, #6c63ff);
   transform: translateY(-2px);
-  box-shadow: 0 0 16px rgba(108, 99, 255, 0.6);
+  box-shadow: var(--glow-gold), var(--shadow-xl);
 }
 
+.modal-submit:active {
+  transform: translateY(0);
+}
 
+/* Close Button */
 .modal-close {
-  background: linear-gradient(135deg, #ff4d4d, #e04343);
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 10px;
-  font-weight: 500;
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--glass-bg);
+  color: var(--soft-gray);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-accent);
+  font-size: var(--text-base);
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 0 10px rgba(224, 67, 67, 0.4);
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
 }
 
 .modal-close:hover {
-  background: linear-gradient(135deg, #ff5f5f, #ff4d4d);
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
   transform: translateY(-2px);
-  box-shadow: 0 0 16px rgba(224, 67, 67, 0.6);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-close:active {
+  transform: translateY(0);
+}
+
+/* Loading State */
+.modal-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.modal-submit.loading {
+  pointer-events: none;
+}
+
+.modal-submit.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid var(--primary-navy);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Success State */
+.modal-container.success {
+  border-color: #10b981;
+}
+
+.modal-container.success h2 {
+  color: #10b981;
+}
+
+.modal-container.success h2::after {
+  background: #10b981;
+}
+
+/* Error State */
+.modal-container.error {
+  border-color: #ef4444;
+  animation: modalShake 0.5s ease-in-out;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.success-message {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Form Validation */
+.modal-input.invalid {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.modal-input.valid {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.field-error {
+  color: #ef4444;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 /* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-@keyframes slideUp {
-  from { transform: translateY(40px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes backgroundRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse Animation for Submit Button */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: var(--shadow-gold);
+  }
+  50% {
+    box-shadow: var(--glow-gold);
+  }
+}
+
+.modal-submit.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: var(--space-md);
+  }
+  
+  .modal-container {
+    padding: var(--space-2xl);
+    max-width: 90vw;
+  }
+  
+  .modal-container h2 {
+    font-size: var(--text-2xl);
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-input {
+    padding: var(--space-md) var(--space-lg);
+  }
+  
+  .modal-submit,
+  .modal-close {
+    padding: var(--space-md) var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-container {
+    padding: var(--space-xl);
+  }
+  
+  .modal-container h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-xl);
+  }
+  
+  .modal-input {
+    padding: var(--space-md);
+    font-size: var(--text-sm);
+  }
+  
+  .modal-submit,
+  .modal-close {
+    padding: var(--space-md);
+    font-size: var(--text-sm);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================================= */
+
+/* Focus Management */
+.modal-overlay {
+  outline: none;
+}
+
+.modal-submit:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--royal-gold);
+  outline-offset: 2px;
+}
+
+.modal-input:focus-visible {
+  box-shadow: 
+    0 0 0 3px rgba(212, 175, 55, 0.3),
+    var(--shadow-md);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-container,
+  .modal-submit,
+  .modal-close,
+  .modal-input {
+    animation: none;
+    transition: none;
+  }
+  
+  .modal-container::before {
+    animation: none;
+  }
+  
+  .modal-submit:hover,
+  .modal-close:hover {
+    transform: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .modal-container {
+    border: 2px solid var(--royal-gold);
+  }
+  
+  .modal-input {
+    border: 2px solid var(--glass-border);
+  }
+  
+  .modal-input:focus {
+    border: 2px solid var(--royal-gold);
+  }
+  
+  .modal-submit {
+    border: 2px solid var(--primary-navy);
+  }
+  
+  .modal-close {
+    border: 2px solid var(--glass-border);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .modal-overlay {
+    display: none;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .modal-input {
+    padding: var(--space-lg);
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .modal-submit,
+  .modal-close {
+    padding: var(--space-lg);
+    min-height: 44px; /* Minimum touch target size */
+  }
+}
+
+/* Dark/Light Mode Support */
+body.light-mode .modal-overlay {
+  background: rgba(248, 246, 240, 0.8);
+}
+
+body.light-mode .modal-container {
+  background: rgba(248, 246, 240, 0.95);
+  border-color: rgba(45, 45, 45, 0.12);
+}
+
+body.light-mode .modal-container h2 {
+  color: var(--charcoal);
+}
+
+body.light-mode .modal-input {
+  background: rgba(45, 45, 45, 0.05);
+  border-color: rgba(45, 45, 45, 0.12);
+  color: var(--charcoal);
+}
+
+body.light-mode .modal-input::placeholder {
+  color: var(--medium-gray);
+}
+
+body.light-mode .modal-input:focus {
+  background: rgba(45, 45, 45, 0.08);
+}
+
+body.light-mode .modal-close {
+  background: rgba(45, 45, 45, 0.05);
+  color: var(--charcoal);
+  border-color: rgba(45, 45, 45, 0.12);
+}
+
+body.light-mode .modal-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  color: #ef4444;
 }

@@ -1,13 +1,18 @@
-// components/Home.jsx
+
 import Header from './Header'
-import Main from './main'
+import Main from './Asos'
 import Footer from './Footer'
 
-function Home() {
+
+function Home({card, setCard}) {
+
+
+
   return (
     <div className="app-container">
-      <Header />
-      <Main />
+
+      <Header card={card} setCard={setCard} />
+      <Main card={card} setCard={setCard} />
       <Footer />
     </div>
   )
