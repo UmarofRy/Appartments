@@ -1,5 +1,4 @@
-// App.jsx
-import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "./App.css";
 
@@ -20,31 +19,29 @@ function App() {
   const [kirganuser, setKirganuser] = useState(() => {
     const savedUser = localStorage.getItem("kirganuser");
     return savedUser ? JSON.parse(savedUser) : {};
-
-
   });
 
-      const [name, setName] = useState(() => {
+  const [name, setName] = useState(() => {
     return localStorage.getItem("name") || "";
   });
-useEffect(() => {
+
+  useEffect(() => {
     if (name) {
       localStorage.setItem("name", name);
     } else {
       localStorage.removeItem("name");
     }
   }, [name]);
+
   // 🆕 card state moved here (global)
-const [card, setCard] = useState(() => {
-  const saved = localStorage.getItem("card");
-  return saved ? JSON.parse(saved) : [];
-});
+  const [card, setCard] = useState(() => {
+    const saved = localStorage.getItem("card");
+    return saved ? JSON.parse(saved) : [];
+  });
 
-
-useEffect(() => {
-  localStorage.setItem("card", JSON.stringify(card));
-}, [card]);
-
+  useEffect(() => {
+    localStorage.setItem("card", JSON.stringify(card));
+  }, [card]);
 
   useEffect(() => {
     if (kirganuser && Object.keys(kirganuser).length > 0) {
@@ -58,47 +55,39 @@ useEffect(() => {
 
   return (
     <div className="app-container">
-      <Router>
-        <ConditionalHeader {...headerProps} />
-        <Routes>
-          <Route
-            path="/main"
-            element={<Asos card={card} setCard={setCard} />}
-          />
-          <Route
-            path="/home"
-            element={<Home card={card} setCard={setCard} />}
-          />
-          <Route path="/" element={<Home2 />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route
-            path="/register"
-            element={<Register setKirganuser={setKirganuser} setName={setName} />}
-          />
-          <Route
-            path="/sign"
-            element={<Register setKirganuser={setKirganuser} setName={setName} />}
-          />
-          <Route
-            path="/login"
-            element={<Login setKirganuser={setKirganuser} setName={setName} />}
-          />
-          <Route
-            path="/signin"
-            element={<Login setKirganuser={setKirganuser} setName={setName} />}
-          />
-          <Route path="/UmarovAdminPanelLogin" element={<LoginAdmin />} />
-          <Route path="/admin1818" element={<AdminPanel />} />
-          <Route path="/property/:id" element={<Show />} />
-        </Routes>
-      </Router>
+      <ConditionalHeader {...headerProps} />
+      <Routes>
+        <Route path="/main" element={<Asos card={card} setCard={setCard} />} />
+        <Route path="/home" element={<Home card={card} setCard={setCard} />} />
+        <Route path="/" element={<Home2 />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route
+          path="/register"
+          element={<Register setKirganuser={setKirganuser} setName={setName} />}
+        />
+        <Route
+          path="/sign"
+          element={<Register setKirganuser={setKirganuser} setName={setName} />}
+        />
+        <Route
+          path="/login"
+          element={<Login setKirganuser={setKirganuser} setName={setName} />}
+        />
+        <Route
+          path="/signin"
+          element={<Login setKirganuser={setKirganuser} setName={setName} />}
+        />
+        <Route path="/UmarovAdminPanelLogin" element={<LoginAdmin />} />
+        <Route path="/admin1818" element={<AdminPanel />} />
+        <Route path="/property/:id" element={<Show />} />
+      </Routes>
     </div>
   );
 }
 
 function ConditionalHeader(props) {
   const location = useLocation();
-  const hiddenPaths = ["/signin", "/sign", "/login", "/register", "/admin","/"];
+  const hiddenPaths = ["/signin", "/sign", "/login", "/register", "/admin", "/"];
 
   if (hiddenPaths.includes(location.pathname)) {
     return null;
